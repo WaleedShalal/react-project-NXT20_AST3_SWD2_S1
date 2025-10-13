@@ -1,32 +1,21 @@
-import { useEffect } from "react";
-
-function TheHeader({ headerNavLinks }) {
-  // console.log("Before TheHeader Component useEffect Num: 0");
-  // useEffect(() => {
-  //   console.log("From TheHeader Component useEffect Num: 0");
-  // });
-  // console.log("After TheHeader Component useEffect Num: 0");
-
-  // console.log("Before TheHeader Component useEffect Num: 1");
-  // useEffect(() => {
-  //   console.log("From TheHeader Component useEffect Num: 1");
-  // }, []);
-  // console.log("After TheHeader Component useEffect Num: 1");
-
-  // 3- The code in cleanup function will run in UnMount
-  console.log("Before TheHeader Component useEffect Num: 3");
-  useEffect(() => {
-    console.log("From TheHeader Component useEffect Num: 3-1");
-    return () => console.log("From TheHeader Component useEffect Num: 3");
-  }, []);
-  console.log("After TheHeader Component useEffect Num: 3");
+import { Link, NavLink } from "react-router";
+import "./TheHeader.css";
+const navLinkks = [
+  { path: "/", name: "Home" },
+  { path: "/admin", name: "Admin" },
+  { path: "/cart", name: "Cart" },
+  { path: "/products", name: "Products" },
+  { path: "/login", name: "Login" },
+  { path: "/register", name: "Register" },
+];
+function TheHeader() {
   return (
     <header>
       <nav>
         <ul>
-          {headerNavLinks.map(({ path, name }) => (
+          {navLinkks.map(({ path, name }) => (
             <li key={path}>
-              <a href={path}>{name}</a>
+              <NavLink to={path}>{name}</NavLink>
             </li>
           ))}
         </ul>

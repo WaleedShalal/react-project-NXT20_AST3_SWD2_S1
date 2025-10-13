@@ -1,7 +1,7 @@
 function TheFooter() {
   return (
     <footer>
-      <p>return</p>
+      <p>copyright 2025</p>
     </footer>
   );
 }
