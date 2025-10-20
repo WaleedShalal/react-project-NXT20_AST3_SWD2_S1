@@ -1,7 +1,7 @@
 import { Outlet } from "react-router";
 
-import TheFooter from "../../components/TheFooter/TheFooter";
 import TheHeader from "../../components/TheHeader/TheHeader";
+import TheFooter from "../../components/TheFooter/TheFooter";
 
 import "./MainLayout.css";
 export default function MainLayout() {

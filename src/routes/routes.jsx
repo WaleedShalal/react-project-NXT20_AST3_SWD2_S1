@@ -1,16 +1,17 @@
 import { createBrowserRouter } from "react-router";
 // layouts
-import MainLayout from "../layouts/MainLayout/MainLayout";
+import MainLayout from "@/layouts/MainLayout/MainLayout";
+import AuthLayout from "@/layouts/AuthLayout/AuthLayout";
 // pages
-import Home from "../pages/Home/Home";
-import Admin from "../pages/Admin/Admin";
-import Cart from "../pages/Cart/Cart";
-import Products from "../pages/Products/Products";
-import Login from "../pages/Login/Login";
-import Register from "../pages/Register/Register";
-import NotFound from "../pages/NotFound/NotFound";
-import AuthLayout from "../layouts/AuthLayout/AuthLayout";
-import ProductDetails from "../pages/ProductDetails/ProductDetails";
+import Home from "@/pages/Home/Home";
+import Admin from "@/pages/Admin/Admin";
+import Cart from "@/pages/Cart/Cart";
+import Products from "@/pages/Products/Products";
+import Login from "@/pages/Login/Login";
+import Register from "@/pages/Register/Register";
+import NotFound from "@/pages/NotFound/NotFound";
+import ProductDetails from "@/pages/ProductDetails/ProductDetails";
+// middleware
 import authMiddleware from "./middleware/authMiddleware";
 
 const router = createBrowserRouter([

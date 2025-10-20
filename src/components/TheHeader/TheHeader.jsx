@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
-import "./TheHeader.css";
+import classes from "./TheHeader.module.css";
+
 const navLinkks = [
   { path: "/", name: "Home" },
   { path: "/admin", name: "Admin" },
@@ -10,12 +11,15 @@ const navLinkks = [
 ];
 function TheHeader() {
   return (
-    <header>
+    // classes['testClass']
+    <header className={classes.testClass}>
       <nav>
-        <ul>
+        <ul className="nav-list">
           {navLinkks.map(({ path, name }) => (
             <li key={path}>
-              <NavLink to={path}>{name}</NavLink>
+              <NavLink to={path} className={classes.navLink}>
+                {name}
+              </NavLink>
             </li>
           ))}
         </ul>

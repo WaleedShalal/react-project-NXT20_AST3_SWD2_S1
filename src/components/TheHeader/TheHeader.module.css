@@ -1,0 +1,25 @@
+.testClass {
+  background-color: green;
+}
+
+.testClass :global(.nav-list) {
+  /* display: none; */
+}
+
+.commonStyle {
+  font-size: 24px;
+  color: yellow;
+  font-weight: bold;
+}
+
+.navLink {
+  /* composes: commonStyle from '../TheFooter/TheFooter.module.css' */
+  composes: commonStyle;
+  /* font-size: 24px;
+  color: yellow; */
+}
+
+
+a.active {
+  color: red;
+}
