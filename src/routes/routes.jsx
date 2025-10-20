@@ -11,6 +11,7 @@ import Register from "../pages/Register/Register";
 import NotFound from "../pages/NotFound/NotFound";
 import AuthLayout from "../layouts/AuthLayout/AuthLayout";
 import ProductDetails from "../pages/ProductDetails/ProductDetails";
+import authMiddleware from "./middleware/authMiddleware";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
           {
             path: "admin",
             Component: Admin,
+            middleware: [authMiddleware],
+            loader: async () => {
+              console.log("Admin Loader !!!");
+            },
           },
           {
             path: "cart",
@@ -37,14 +42,33 @@ const router = createBrowserRouter([
             Component: Products,
             // children: [{ path: ":id", Component: ProductDetails }],
           },
-          { path: "products/:id", Component: ProductDetails },
+          {
+            path: "products/:id",
+            Component: ProductDetails,
+            loader: async () => {
+              // for (let i = 0; i < 100000; i++) {
+              //   console.log(i);
+              // }
+              console.log("Route Loader !!!");
+              return { message: "Data from loader" };
+            },
+          },
         ],
       },
       {
         Component: AuthLayout,
         children: [
           { path: "login", Component: Login },
-          { path: "register", Component: Register },
+          {
+            path: "register",
+            Component: Register,
+            action: async ({ request }) => {
+              const formData = await request.formData();
+              const data = Object.fromEntries(formData.entries());
+              console.log("🚀 ~ data:", data);
+              return data;
+            },
+          },
         ],
       },
       { path: "*", Component: NotFound },
