@@ -4,14 +4,12 @@ import Card from "react-bootstrap/Card";
 import useFetch from "./../../hooks/useFetch";
 import useWindowSize from "../../hooks/useWindowSize";
 
-const URL = "https://fakestoreapi.com/products/";
-
 export default function ProductDetails() {
   const loaderData = useLoaderData();
   console.log("🚀 ~ ProductDetails ~ loaderData:", loaderData);
   const { width, height } = useWindowSize();
   console.log(`🚀 ~ ProductDetails ~ {width,height}:`, { width, height });
-  const { getProductDetails, isLoading, isError, data } = useFetch(URL);
+  const { getProductDetails, isLoading, isError, data } = useFetch();
 
   // useEffect(() => {
   //   getProductDetails();

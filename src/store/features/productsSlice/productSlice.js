@@ -1,5 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
+import apis from "@/services/apis";
+
 const initialState = {
   data: [],
   isLoading: true,
@@ -9,8 +11,7 @@ const initialState = {
 export const fetchAllProducts = createAsyncThunk(
   "products/fetchAllProducts",
   async () => {
-    const response = await fetch("https://fakestoreapi.com/products");
-    const data = await response.json();
+    const data = await apis.getAllProductsApi();
     return data;
   }
 );

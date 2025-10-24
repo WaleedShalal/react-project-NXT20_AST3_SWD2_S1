@@ -15,14 +15,18 @@ function Products() {
   useEffect(() => {
     dispatch(fetchAllProducts());
   }, []);
+
   return (
     <div>
       <h1>Products</h1>
-      {[...Array(10).keys()].map((num) => (
-        <Link key={num} to={`${num + 1}`} className="px-5">
-          {num + 1}
-        </Link>
-      ))}
+      {!isLoading &&
+        !isError &&
+        data.map(({ id, category }) => (
+          <Link key={id} to={`${id}`} className="d-flex">
+            <span className="pe-3">{id}</span>
+            <span>{category}</span>
+          </Link>
+        ))}
       {/* <Outlet /> */}
     </div>
   );
