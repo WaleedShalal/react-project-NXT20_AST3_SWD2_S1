@@ -1,8 +1,16 @@
+import { useEffect, useRef } from "react";
 import { Form, useActionData } from "react-router";
 
 function Register() {
   const data = useActionData();
+  const formFirstInputRef = useRef(null);
+  console.log("🚀 ~ Register ~ formFirstInputRef 1:", formFirstInputRef);
   console.log("🚀 ~ Register ~ data:", data);
+
+  useEffect(() => {
+    formFirstInputRef.current.focus();
+    console.log("🚀 ~ Register ~ formFirstInputRef 2:", formFirstInputRef);
+  }, []);
   // const handleSubmit = (e) => {
   //   e.preventDefault();
   //   const formData = new FormData(e.target);
@@ -12,6 +20,7 @@ function Register() {
   // };
   return (
     // <form onSubmit={handleSubmit}>
+
     <Form method="post">
       <div>
         <label htmlFor="user-name">User Name</label>
@@ -19,7 +28,12 @@ function Register() {
       </div>
       <div>
         <label htmlFor="user-email">User Email</label>
-        <input type="email" id="user-email" name="userEmail" />
+        <input
+          ref={formFirstInputRef}
+          type="email"
+          id="user-email"
+          name="userEmail"
+        />
       </div>
       <div>
         <label htmlFor="user-age">User Age</label>

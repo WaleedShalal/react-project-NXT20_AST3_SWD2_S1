@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 import classes from "./TheHeader.module.css";
+import { useTranslation } from "react-i18next";
 
 const navLinkks = [
   { path: "/", name: "Home" },
@@ -10,15 +11,28 @@ const navLinkks = [
   { path: "/register", name: "Register" },
 ];
 function TheHeader() {
+  const {
+    i18n: { t, dir, changeLanguage, language, languages, ...rest },
+  } = useTranslation();
+
+  const isRtl = dir() === "rtl";
+
   return (
     // classes['testClass']
     <header className={classes.testClass}>
+      <ul>
+        {languages.map((lang) => (
+          <li key={lang}>
+            <button onClick={() => changeLanguage(lang)}>{lang}</button>
+          </li>
+        ))}
+      </ul>
       <nav>
         <ul className="nav-list">
           {navLinkks.map(({ path, name }) => (
             <li key={path}>
               <NavLink to={path} className={classes.navLink}>
-                {name}
+                {t(name)}
               </NavLink>
             </li>
           ))}

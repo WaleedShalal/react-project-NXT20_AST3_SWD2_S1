@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router";
 // layouts
 import MainLayout from "@/layouts/MainLayout/MainLayout";
@@ -6,13 +7,15 @@ import AuthLayout from "@/layouts/AuthLayout/AuthLayout";
 import Home from "@/pages/Home/Home";
 import Admin from "@/pages/Admin/Admin";
 import Cart from "@/pages/Cart/Cart";
-import Products from "@/pages/Products/Products";
+// import Products from "@/pages/Products/Products";
 import Login from "@/pages/Login/Login";
 import Register from "@/pages/Register/Register";
 import NotFound from "@/pages/NotFound/NotFound";
 import ProductDetails from "@/pages/ProductDetails/ProductDetails";
 // middleware
 import authMiddleware from "./middleware/authMiddleware";
+
+const Products = lazy(() => import("@/pages/Products/Products"));
 
 const router = createBrowserRouter([
   {
@@ -40,7 +43,13 @@ const router = createBrowserRouter([
           },
           {
             path: "products",
-            Component: Products,
+            Component: () => (
+              <Suspense
+                fallback={<div>🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃🔃</div>}
+              >
+                <Products />
+              </Suspense>
+            ),
             // children: [{ path: ":id", Component: ProductDetails }],
           },
           {

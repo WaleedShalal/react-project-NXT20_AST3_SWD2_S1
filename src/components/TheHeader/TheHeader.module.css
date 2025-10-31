@@ -1,5 +1,6 @@
 .testClass {
   background-color: green;
+  display: flex;
 }
 
 .testClass :global(.nav-list) {
